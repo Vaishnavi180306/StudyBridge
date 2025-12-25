@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBridge | Learn Together</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-content">
+            <div class="logo">Study<span>Bridge</span></div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#focus">Focus Mode</a></li>
+                </ul>
+            </nav>
+            <div class="nav-auth">
+                <button class="login-button">Sign In</button>
+                <div class="avatar"><img src="" ></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Study together. Learn together. <span class="gradient-text">Grow together.</span></h1>
+                <p>Study together. Exchange skills. Grow faster.</p>
+                <div class="hero-btns">
+                    <a href="#partner" class="btn-primary">Find a Study Partner</a>
+                    <a href="#skill" class="btn-secondary">Exchange Skills</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features container">
+            <div class="feature-card">
+                <div class="badge">Live</div>
+                <h3>Live Study Partners</h3>
+                <p>Instantly connect with students studying at the same time.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Skill Exchange</h3>
+                <p>Teach skill to someone and learn newskill in return.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Your Journey Forest</h3>
+                <p>Track your flow and grow your digital forest.</p>
+            </div>
+        </section>
+
+        <section id="partner" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Find a Study Partner</h2>
+                <div class="search-box">
+                    <select id="subject-select">
+                        <option value="">Select Subject</option>
+                        <option value="math">Mathematics</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="bio">Biology</option>
+                        <option value="phy">Physics</option>
+                        <option value="chem">Chemistry</option>
+                        <option value="deld">Digital Electronics</option>
+                    </select>
+                    <select id="duration-select">
+                        <option value="30">30 Mins</option>
+                        <option value="60">60 Mins</option>
+                        <option value="120">2 Hours</option>
+                    </select>
+                    <button class="btn-primary" onclick="findPartner()">Find Partner</button>
+                </div>
+
+                <div id="partner-results" class="results-grid">
+                    <div class="card partner-card">
+                        <div class="card-header">
+                            <div class="user-info">
+                                <div class="avatar sm"></div>
+                                <div>
+                                    <h4>Alex Rivera</h4>
+                                    <span>Studying: Physics</span>
+                                </div>
+                            </div>
+                            <span class="status-dot"></span>
+                        </div>
+                        <p>Focusing on Quantum Mechanics. Join for a deep work session!</p>
+                        <button class="btn-outline full-width" onclick="window.open('https://meet.google.com')">Join Study Room</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skill" class="section">
+            <div class="container">
+                <h2 class="section-title">Skill Exchange</h2>
+                <div class="exchange-form">
+                    <input type="text" placeholder="Skill I can teach (e.g. Java)">
+                    <span class="swap-icon">↔</span>
+                    <input type="text" placeholder="Skill I want to learn (e.g. Figma)">
+                    <button class="btn-primary">Find Skill Partner</button>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="card skill-card">
+                        <h4>Sarah Chen</h4>
+                        <div class="skill-tags">
+                            <span class="tag teach">Teaches: React</span>
+                            <span class="tag learn">Wants: Spanish</span>
+                        </div>
+                        <button class="btn-secondary sm">Request Swap</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="focus" class="section bg-dark">
+            <div class="container focus-container">
+                <div class="timer-card">
+                    <h2>Focus Timer</h2>
+                    <div id="timer-display">25:00</div>
+                    <div class="timer-controls">
+                        <button id="timer-btn" class="btn-primary" onclick="toggleTimer()">Start Session</button>
+                        <button class="btn-outline-white" onclick="resetTimer()">Reset</button>
+                    </div>
+                </div>
+
+                <div class="forest-card">
+                    <h3>My Focus Forest</h3>
+                    <div class="forest-grid" id="forest-grid">
+                        </div>
+                    <p class="streak-text">🔥 7-Day Consistency Streak!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Experience Log</h2>
+                <div class="reflection-list" id="reflection-log">
+                    <div class="log-item">
+                        <span class="log-date">Today</span>
+                        <span class="log-mood">😊 Good session</span>
+                        <p>Completed 2 Pomodoros on Data Structures.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <h3>Great job! Session complete.</h3>
+            <p>How was your focus session?</p>
+            <div class="mood-options">
+                <button onclick="saveReflection('😊 Good')">😊 Good</button>
+                <button onclick="saveReflection('😐 Procrastinated')">😐 Procrastinated</button>
+                <button onclick="saveReflection('😫 Distracted')">😫 Got distracted</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
